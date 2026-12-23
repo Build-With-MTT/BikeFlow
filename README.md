@@ -8,6 +8,7 @@ python -m pip install -r requirements.txt
 python train_model.py
 python -m streamlit run app.py
 ```
+LIVE DEMO: https://bikeflow-ds.streamlit.app/
 ## Dataset and investigation
 [UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset), hourly rentals in 2011–2012. Rows before/after: 17379/17379; exact duplicates: 0. Retain distinct hourly measurements. Missing counts and df.info are in metrics.json. Exclude identifiers and outcome-derived counts. Weather inputs are normalized using the original dataset conventions.
 
