@@ -1,0 +1,45 @@
+BIKEFLOW AI | TRAINING REPORT
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 17379 entries, 0 to 17378
+Data columns (total 17 columns):
+ #   Column      Non-Null Count  Dtype  
+---  ------      --------------  -----  
+ 0   instant     17379 non-null  int64  
+ 1   dteday      17379 non-null  object 
+ 2   season      17379 non-null  int64  
+ 3   yr          17379 non-null  int64  
+ 4   mnth        17379 non-null  int64  
+ 5   hr          17379 non-null  int64  
+ 6   holiday     17379 non-null  int64  
+ 7   weekday     17379 non-null  int64  
+ 8   workingday  17379 non-null  int64  
+ 9   weathersit  17379 non-null  int64  
+ 10  temp        17379 non-null  float64
+ 11  atemp       17379 non-null  float64
+ 12  hum         17379 non-null  float64
+ 13  windspeed   17379 non-null  float64
+ 14  casual      17379 non-null  int64  
+ 15  registered  17379 non-null  int64  
+ 16  cnt         17379 non-null  int64  
+dtypes: float64(4), int64(12), object(1)
+memory usage: 2.3+ MB
+
+Missing values: {'instant': 0, 'dteday': 0, 'season': 0, 'yr': 0, 'mnth': 0, 'hr': 0, 'holiday': 0, 'weekday': 0, 'workingday': 0, 'weathersit': 0, 'temp': 0, 'atemp': 0, 'hum': 0, 'windspeed': 0, 'casual': 0, 'registered': 0, 'cnt': 0}
+Rows before / after: 17379 17379 Duplicates: 0
+Chronological partitions: [10427, 3476, 3476]
+Class counts: [{1: 5543, 0: 4884}, {1: 2461, 0: 1015}, {1: 2365, 0: 1111}]
+Training hourly means: {0: 41.825688073394495, 1: 25.96551724137931, 2: 18.612676056338028, 3: 9.895631067961165, 4: 5.090243902439024, 5: 14.855140186915888, 6: 58.1651376146789, 7: 160.39954337899545, 8: 276.3995433789954, 9: 168.837899543379, 10: 130.36301369863014, 11: 155.7283105022831, 12: 191.09339407744875, 13: 192.68109339407744, 14: 183.08904109589042, 15: 190.5296803652968, 16: 236.90205011389523, 17: 352.4328018223235, 18: 324.70938215102973, 19: 236.19908466819223, 20: 171.9679633867277, 21: 133.85354691075514, 22: 102.55377574370709, 23: 67.41647597254004}
+Primary metric: recall; precision tie-breaker
+              model                                                                                                  settings   recall  precision  accuracy       f1
+Logistic Regression                                                                         LogisticRegression(max_iter=1000) 0.912231   0.987681  0.929804 0.948458
+      Decision Tree                                                      DecisionTreeClassifier(max_depth=8, random_state=42) 0.983746   0.920882  0.928654 0.951277
+      Random Forest RandomForestClassifier(max_depth=12, n_estimators=120, n_jobs=2,\n                       random_state=42) 0.971556   0.956783  0.948792 0.964113
+                SVM                                                                                                  SVC(C=2) 0.905729   0.986720  0.924626 0.944492
+Selected: Decision Tree
+Missed shortages assumed more costly than unnecessary deliveries.
+Baseline validation MAE: 199.60097813578827
+Linear Regression validation MAE: 100.39002387804938
+Linear Regression test MAE: 101.34861631753701
+Test recall: 0.8807610993657505 Test accuracy: 0.8783084004602992
+Confusion matrix: [[970, 141], [282, 2083]]
+Saved model/models.joblib

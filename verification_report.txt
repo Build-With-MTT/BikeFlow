@@ -1,0 +1,59 @@
+[
+  {
+    "case": "Below cutoff",
+    "inputs": {
+      "hr": 0.0,
+      "weekday": 3.0,
+      "holiday": 0.0,
+      "workingday": 1.0,
+      "season": 3.0,
+      "weathersit": 1.0,
+      "temp": 0.7,
+      "hum": 0.84,
+      "windspeed": 0.0,
+      "mnth": 8.0
+    },
+    "actual": 58,
+    "estimate": 133.38388761930094,
+    "alert": 1,
+    "passed": true,
+    "check": "Direct Python agreement"
+  },
+  {
+    "case": "At or above cutoff",
+    "inputs": {
+      "hr": 12.0,
+      "weekday": 2.0,
+      "holiday": 0.0,
+      "workingday": 1.0,
+      "season": 3.0,
+      "weathersit": 2.0,
+      "temp": 0.8,
+      "hum": 0.55,
+      "windspeed": 0.1343,
+      "mnth": 8.0
+    },
+    "actual": 283,
+    "estimate": 246.25406807029935,
+    "alert": 1,
+    "passed": true,
+    "check": "Direct Python agreement"
+  },
+  {
+    "case": "Invalid hour",
+    "inputs": {
+      "hr": 24,
+      "weekday": 2.0,
+      "holiday": 0.0,
+      "workingday": 1.0,
+      "season": 3.0,
+      "weathersit": 2.0,
+      "temp": 0.8,
+      "hum": 0.55,
+      "windspeed": 0.1343,
+      "mnth": 8.0
+    },
+    "passed": true,
+    "check": "hr: expected 0 to 23"
+  }
+]
